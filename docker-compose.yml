@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: career_intel_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: career_user
+      POSTGRES_PASSWORD: career_secure_password_2026
+      POSTGRES_DB: career_intelligence_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U career_user -d career_intelligence_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: career_intel_backend
+    restart: always
+    environment:
+      DATABASE_URL: postgresql://career_user:career_secure_password_2026@postgres:5432/career_intelligence_db
+      JWT_SECRET: super-secret-career-intelligence-jwt-key-2026-xyz
+      DEMO_MODE: "true"
+      AI_PROVIDER: "demo"
+      AI_API_KEY: ""
+      UPLOAD_DIR: "/app/uploads"
+      FRONTEND_URL: "http://localhost:3000"
+      EMAIL_ENABLED: "true"
+      EMAILS_FROM_EMAIL: "noreply@aicareerintelligence.com"
+      EMAILS_FROM_NAME: "AI Career Intelligence Platform"
+      SMTP_HOST: ""
+      SMTP_PORT: 587
+      SMTP_USER: ""
+      SMTP_PASSWORD: ""
+      SMTP_TLS: "true"
+      SMTP_SSL: "false"
+
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - backend_uploads:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: career_intel_frontend
+    restart: always
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  backend_uploads:

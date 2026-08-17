@@ -1,0 +1,42 @@
+# Node & Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+frontend/.env.*.local
+frontend/npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+.vscode/
+
+# Local database & uploads
+*.db
+*.sqlite
+career_intelligence.db
+uploads/
+backend/uploads/
+
+# Secrets
+.env
+.env.prod
+
+# OS
+.DS_Store
+Thumbs.db
+
+.env
+.env.local
+*.db
+uploads/
